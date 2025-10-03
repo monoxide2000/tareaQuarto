@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial de Quarto: Texto, Imágenes y Citas</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        code {
+            background-color: #e8eaed;
+            border-radius: 4px;
+            padding: 3px 6px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #e8eaed;
+            border-radius: 5px;
+            padding: 15px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        blockquote {
+            border-left: 4px solid #bdc3c7;
+            padding-left: 15px;
+            color: #7f8c8d;
+            margin: 1.5em 0;
+        }
+        .note {
+            background-color: #ecf0f1;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Tutorial Rápido de Quarto: Texto, Imágenes y Citas</h1>
+        <p>Aprende a dar estilo a tu texto, añadir imágenes y citar fuentes académicas en tus documentos de Quarto (`.qmd`) con esta guía rápida.</p>
+
+        <hr>
+
+        <h2>Formato Básico de Texto</h2>
+        <p>Quarto usa la sintaxis de Markdown para el formato de texto. Es simple e intuitiva.</p>
+
+        <h3>Encabezados</h3>
+        <p>Usa el símbolo <code>#</code> para crear encabezados. Más símbolos crean encabezados de menor nivel.</p>
+        <pre><code>
+# Encabezado Nivel 1
+## Encabezado Nivel 2
+### Encabezado Nivel 3
+        </code></pre>
+
+        <h3>Énfasis en el Texto</h3>
+        <p>Puedes poner texto en <strong>negritas</strong>, <em>itálicas</em> o <del>tachado</del>.</p>
+        <pre><code>
+*Esto es texto en itálica.*
+**Esto es texto en negritas.**
+~~Esto es texto tachado.~~
+        </code></pre>
+
+        <h3>Listas</h3>
+        <p>Crea listas ordenadas o no ordenadas fácilmente.</p>
+        <pre><code>
+**Lista no ordenada:**
+* Elemento 1
+* Elemento 2
+
+**Lista ordenada:**
+1. Primer paso
+2. Segundo paso
+        </code></pre>
+        
+        <h3>Bloques de Cita y Enlaces</h3>
+        <p>Cita texto de otras fuentes o añade enlaces a sitios web.</p>
+        <pre><code>
+**Bloque de cita:**
+> "La simplicidad es la máxima sofisticación."
+
+**Enlace:**
+Visita la [página oficial de Quarto](https://quarto.org).
+        </code></pre>
+        
+        <hr>
+
+        <h2>🖼️ Incluir Imágenes</h2>
+        <p>Las imágenes son fundamentales para muchos documentos. Quarto facilita su inclusión desde una fuente local o una URL.</p>
+
+        <h3>Sintaxis Básica</h3>
+        <p>La sintaxis es muy parecida a la de Markdown estándar: <code>![Texto alternativo](ruta/a/tu/imagen.jpg)</code>.</p>
+        <pre><code>
+![Logo de Quarto](https://quarto.org/quarto.png)
+        </code></pre>
+        
+        <h3>Añadir Títulos y Atributos</h3>
+        <p>Puedes añadir un título (leyenda) a tu imagen y controlar atributos como el tamaño y la alineación.</p>
+        <pre><code>
+![Un paisaje montañoso.](mountain.jpg){#fig-mountain width="60%" fig-align="center"}
+        </code></pre>
+
+        <hr>
+
+        <h2>📚 Insertar Citas Bibliográficas</h2>
+        <p>Quarto se integra perfectamente con sistemas de gestión de referencias. El método más común es usar un archivo BibTeX (<code>.bib</code>), que puedes obtener fácilmente de Google Scholar.</p>
+
+        <h3>Paso 1: Obtener la Cita de Google Scholar</h3>
+        <ol>
+            <li>Ve a <a href="https://scholar.google.com/" target="_blank">Google Scholar</a> y busca el artículo que deseas citar.</li>
+            <li>Debajo del resultado de búsqueda, haz clic en el ícono de comillas (<strong>"Citar"</strong>).</li>
+            <li>En la ventana que aparece, haz clic en el enlace <strong>"BibTeX"</strong> en la parte inferior.</li>
+            <li>Se abrirá una nueva página con el código de la cita. Cópialo todo.</li>
+        </ol>
+
+        <h3>Paso 2: Crear tu Archivo de Bibliografía</h3>
+        <p>Crea un nuevo archivo de texto en el mismo directorio que tu documento <code>.qmd</code> y llámalo <code>referencias.bib</code> (o el nombre que prefieras). Pega el código BibTeX que copiaste de Google Scholar dentro de este archivo.</p>
+        <p>Tu archivo <code>referencias.bib</code> se verá así:</p>
+        <pre><code>
+@article{wickham2014tidy,
+  title={Tidy data},
+  author={Wickham, Hadley},
+  journal={Journal of statistical software},
+  volume={59},
+  pages={1--23},
+  year={2014},
+  publisher={NIH Public Access}
+}
+
+@book{grolemund2016r,
+  title={R for data science: import, tidy, transform, visualize, and model data},
+  author={Grolemund, Garrett and Wickham, Hadley},
+  year={2016},
+  publisher={" O'Reilly Media, Inc."}
+}
+        </code></pre>
+        <p class="note">La primera línea, <code>@article{wickham2014tidy, ...}</code>, contiene la <strong>clave de la cita</strong> (en este caso, <code>wickham2014tidy</code>). Esta es la clave que usarás para referenciar este artículo en tu texto.</p>
+
+        <h3>Paso 3: Conectar y Usar las Citas en Quarto</h3>
+        <p>Primero, debes decirle a Quarto dónde encontrar tu bibliografía. Añade la clave <code>bibliography</code> al encabezado YAML de tu archivo <code>.qmd</code>.</p>
+        <pre><code>
+---
+title: "Mi Documento con Citas"
+format: html
+bibliography: referencias.bib
+---
+        </code></pre>
+        <p>Ahora, puedes citar las fuentes en tu texto usando la sintaxis <code>[@clave_de_cita]</code>. Quarto automáticamente creará una lista de referencias al final del documento.</p>
+        <pre><code>
+## Análisis de Datos
+
+El concepto de "datos ordenados" (tidy data) es fundamental en la ciencia de datos moderna [@wickham2014tidy]. 
+Aplicar estos principios facilita la manipulación y visualización de datos, como se describe en detalle en *R for Data Science* [@grolemund2016r].
+
+## Referencias
+        </code></pre>
+        <p>Al renderizar este documento, Quarto formateará las citas dentro del texto y generará una sección de "Referencias" perfectamente formateada al final.</p>
+    <h2>📚 Tarea</h2>
+        <p>Crea un documento en Quarto, sobre un tópico de tu interés, insertando imágenes, secciones y 5 referencias bibliográficas.</p>
+
+    </div>
+</body>
+</html>
